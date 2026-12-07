@@ -6,18 +6,18 @@
 
 ## 1. 전체 수행 순서
 
-처음 준비한다면 [프로그램 목록과 다운로드](setup/00-downloads.md) → [Cursor 설치·로그인·실습 폴더 열기](setup/00-cursor.md)부터 진행한다. 교육 전 설치를 마친 도구는 수업의 해당 단계에서 설정·접속을 확인한다.
+처음 준비한다면 교육 안내 페이지의 환경설정 가이드(프로그램 목록과 다운로드 → Cursor 설치·로그인·실습 폴더 열기)부터 진행한다. 교육 전 설치를 마친 도구는 수업의 해당 단계에서 설정·접속을 확인한다.
 
 | 순서 | 수행할 일 | 완료 확인 | 상세 안내 |
 |---|---|---|---|
-| 0 | 프로그램 준비, Cursor 설치·로그인, 실습 폴더 열기 | 로그인과 Agent 응답 확인, 루트에 `.cursor`, `backend`, `database`, `docs`가 보임 | [다운로드 목록](setup/00-downloads.md), [Cursor 설치](setup/00-cursor.md) |
+| 0 | 프로그램 준비, Cursor 설치·로그인, 실습 폴더 열기 | 로그인과 Agent 응답 확인, 루트에 `.cursor`, `backend`, `database`, `docs`가 보임 | 교육 안내 페이지의 환경설정 가이드 |
 | 1 | PRD 읽기와 `@analyst` 실행 | F1~F4 요구사항과 역할별 Task 작성 | [08번 §4.1](08-sequential-dev.md#41-분석설계--analyst) |
 | 2 | DB 표준 검토와 모델링 | 개념 모델, 관계, DDL 초안, 업무 규칙 검토 결과 | 이 문서 2절 |
-| 3 | Java 설치와 환경변수 설정 | `java`, `javac`, `JAVA_HOME`이 같은 JDK를 가리킴 | [화면별 안내](setup/03-java.md) |
-| 4 | Gradle Wrapper 확인 | `gradlew.bat --version`과 `help` 성공 | [화면별 안내](setup/04-gradle.md) |
-| 5 | DBeaver 설치와 개인 DB 접속 | 본인 DB·계정·`wms` 스키마 확인 | [화면별 안내](setup/05-dbeaver.md) |
-| 6 | PostgreSQL MCP 설정 | Cursor에서 본인 DB로 SELECT 성공 | [화면별 안내](setup/06-mcp.md) |
-| 7 | Live Server 설치 | 확장 설치 확인, 실행할 폴더 확인 | [화면별 안내](setup/07-live-server.md) |
+| 3 | Java 설치와 환경변수 설정 | `java`, `javac`, `JAVA_HOME`이 같은 JDK를 가리킴 | [Gradle 매뉴얼 2절 사전 준비](13-gradle.md) |
+| 4 | Gradle Wrapper 확인 | `gradlew.bat --version`과 `help` 성공 | [Gradle 매뉴얼](13-gradle.md) |
+| 5 | DBeaver 설치와 개인 DB 접속 | 본인 DB·계정·`wms` 스키마 확인 | [DB 접속 안내](DB-CONNECT.md) |
+| 6 | PostgreSQL MCP 설정 | Cursor에서 본인 DB로 SELECT 성공 | [MCP 설정 매뉴얼](11-mcp.md) |
+| 7 | Live Server 설치 | 확장 설치 확인, 실행할 폴더 확인 | [Live Server 매뉴얼](12-live-server.md) |
 | 8 | `@db-architect`로 확정 모델 적용과 검증 | 표준 점검 PASS, 시드·데이터 사전, 인계 자료 완성 | 8절, [08번 §4.2](08-sequential-dev.md#42-db-적용과-검증--db-architect) |
 | 9 | `@ui-designer` | 입고·출고·대시보드 UI 설계서 | 08번 §4.3 |
 | 10 | `@backend-developer` | 빌드·서버 기동 성공, REQ §5 갱신 | 08번 §4.4 |
@@ -80,31 +80,31 @@ DDL을 임의로 다시 설계하거나 DB에 적용하지 마.
 
 ## 3. Java 설치와 환경변수
 
-[3. Java 설치와 환경변수](setup/03-java.md)
+[Gradle 매뉴얼 2절 사전 준비](13-gradle.md)
 
 JDK 21 설치 → JAVA_HOME·Path 설정 → java·javac 실행 경로 확인. 다운로드 선택과 Windows 설정 진입 화면을 참고한다.
 
 ## 4. Gradle Wrapper와 실행 환경 준비
 
-[4. Gradle Wrapper 준비](setup/04-gradle.md)
+[Gradle 매뉴얼](13-gradle.md)
 
 배포된 Wrapper 파일 확인 → --version·help 실행 → application.yml 준비. Gradle을 전역 설치하지 않는다.
 
 ## 5. DBeaver와 개인 DB 접속
 
-[5. DBeaver와 개인 DB 접속](setup/05-dbeaver.md)
+[DB 접속 안내](DB-CONNECT.md)
 
 PostgreSQL 연결 생성 → 개인 계정 입력 → SSL require → 연결 테스트 → 본인 DB·계정 확인. 앱 환경변수도 이 페이지에서 준비한다.
 
 ## 6. PostgreSQL MCP 연결
 
-[6. PostgreSQL MCP 연결](setup/06-mcp.md)
+[MCP 설정 매뉴얼](11-mcp.md)
 
 Node.js 준비 → MCP 예제 설정 → wms-lab 프로필 등록 → Cursor에서 SELECT 확인. DBeaver 접속을 먼저 확인한다.
 
 ## 7. Live Server 설치
 
-[7. Live Server 설치와 실행](setup/07-live-server.md)
+[Live Server 매뉴얼](12-live-server.md)
 
 확장 설치 확인 → 프론트 파일 생성 후 HTTP 실행 → 백엔드 구현 후 API 연결 확인. 설치 상태와 구현 후 실행 예시를 구분한다.
 

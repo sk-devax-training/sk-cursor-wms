@@ -1,6 +1,11 @@
+<!--
+[사용법] Agent 입력창에서 /update-rule 입력 후 실행
+[목적] 현재 세션을 분석해 원인이 된 Rule의 수정안을 제시하고, 승인 후 반영
+-->
+
 # 규칙 수정/추가 커맨드
 
-> 출처: mySUNI AI Coding 운영 자산(2026-01)의 `/update-rule`을 WMS 저장소 Rule 목록에 맞춰 조정. 수정안은 `00-rule-authoring.mdc` 기준을 따른다.
+> 출처: 사내 운영 프로젝트 AI Coding 자산(2026-01)의 `/update-rule`을 WMS 저장소 Rule 목록에 맞춰 조정. 수정안은 `00-rule-authoring.mdc` 기준을 따른다.
 
 ## 작업 지시
 

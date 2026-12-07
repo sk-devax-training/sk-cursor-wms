@@ -6,13 +6,15 @@
 
 Hooks는 에이전트의 특정 동작 시점에 자동으로 실행되는 셸 스크립트이다. `.cursor/hooks.json`에 이벤트와 스크립트를 매핑하고, 실제 스크립트는 `.cursor/hooks/` 폴더에 저장한다.
 
+이 저장소는 `.cursor/hooks.json.example`만 배포하며 Hooks는 기본으로 꺼져 있다. 사용하려면 실행 환경을 확인한 뒤 `hooks.json.example`을 같은 폴더에 `hooks.json`으로 복사한다. 스크립트는 Bash(Windows는 Git Bash 또는 WSL)와 Python(`python3` 또는 `python`)이 있어야 동작한다. 예시 Hook은 실습용이며 보안 경계나 완전한 명령 차단 도구가 아니다.
+
 Rules가 "무엇을 지켜야 하는지", Commands가 "어떤 순서로 실행하는지", Skills가 "어떤 형식으로 만드는지", Agents가 "누가 하는지"를 정의한다면, Hooks는 "언제 자동으로 개입하는지"를 정의한다. 에이전트가 파일을 읽거나, 수정하거나, 셸 명령을 실행하거나, 작업을 완료하는 시점에 사람의 개입 없이 검증·차단·후처리를 수행한다.
 
 ## 2. 파일 구조
 
 ```
 .cursor/
-├── hooks.json          ← 이벤트-스크립트 매핑 설정
+├── hooks.json.example  ← 이벤트-스크립트 매핑 설정 예시 (복사해 hooks.json으로 사용)
 └── hooks/
     ├── auto-format.sh      ← 파일 수정 후 자동 포맷팅
     ├── block-dangerous.sh  ← 위험 셸 명령 차단
@@ -60,7 +62,7 @@ Rules가 "무엇을 지켜야 하는지", Commands가 "어떤 순서로 실행�
 | `afterFileEdit`        | 에이전트가 파일을 수정한 직후    | `auto-format.sh`     | Java는 google-java-format, JS/HTML/CSS는 prettier로 자동 포맷팅 |
 | `beforeShellExecution` | 에이전트가 셸 명령을 실행하기 직전 | `block-dangerous.sh` | `rm -rf /`, `drop database`, 프로덕션 DB 접속 등 위험 명령 차단      |
 | `beforeReadFile`       | 에이전트가 파일을 읽기 직전     | `block-secrets.sh`   | `.env`, `id_rsa`, `.pem`, `credentials` 등 민감 파일 접근 차단   |
-| `stop`                 | 에이전트 작업 완료 시        | `notify-done.sh`     | macOS 알림 표시 + `.cursor/logs/agent-history.log`에 이력 기록   |
+| `stop`                 | 에이전트 작업 완료 시        | `notify-done.sh`     | 데스크톱 알림(macOS·Linux) + `.cursor/logs/agent-history.log`에 이력 기록. Windows는 이력 기록만 |
 
 
 ## 4. 스크립트 상세
@@ -79,7 +81,7 @@ Rules가 "무엇을 지켜야 하는지", Commands가 "어떤 순서로 실행�
 
 ### 4.4 `notify-done.sh` — 작업 완료 알림
 
-에이전트 작업이 완료되면 호출된다. stdin으로 `{"status": "상태"}` 형태의 JSON을 받아 macOS `osascript`로 데스크톱 알림을 표시하고, `.cursor/logs/agent-history.log` 파일에 타임스탬프·상태·상세 정보를 기록한다.
+에이전트 작업이 완료되면 호출된다. stdin으로 `{"status": "상태"}` 형태의 JSON을 받아 macOS는 `osascript`, Linux는 `notify-send`로 데스크톱 알림을 표시하고(Windows는 알림 없음), `.cursor/logs/agent-history.log` 파일에 타임스탬프·상태·상세 정보를 기록한다.
 
 ### 스크립트 입출력 요약
 

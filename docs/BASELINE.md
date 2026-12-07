@@ -6,8 +6,8 @@
 
 | 영역 | 내용 | 변경 |
 |---|---|---|
-| `.cursor/rules/` | 2차수 Rule 6종 | 확장자 `.md` → `.mdc`. `05`·`06`은 3차수 DB 표준으로 재작성. `00-rule-authoring.mdc` 추가(mySUNI 자산) |
-| `.cursor/commands/` | 5종 | `run-sql-check`에 std_check 항목 추가. `update-rule` 추가(mySUNI 자산, Rule 목록 교체) |
+| `.cursor/rules/` | 2차수 Rule 6종 | 확장자 `.md` → `.mdc`. `05`·`06`은 3차수 DB 표준으로 재작성. `00-rule-authoring.mdc` 추가(사내 운영 프로젝트 자산) |
+| `.cursor/commands/` | 5종 | `run-sql-check`에 std_check 항목 추가. `update-rule` 추가(사내 운영 프로젝트 자산, Rule 목록 교체) |
 | `.cursor/skills/`, `agents/`, `hooks/` | 그대로 | `hooks.json`·`mcp.json`은 `.example`로만 배포. `status-workflow`·`db-architect`의 테이블명·파일명 참조 갱신 |
 | `docs/00.guide/00~09` | 2차수 실습 가이드 | 참고용. 테이블명·DDL 파일명 참조만 3차수 표준으로 갱신. 3차수 진행 순서는 `START-HERE.md`와 `database/README.md` |
 | `docs/01.analysis/01.rfp/wms_prd.md` | 기본 PRD | 접두어 문구 갱신. `wms_prd-inventory-flow.md`(F5~F7)는 선택 과제용으로 제외 |

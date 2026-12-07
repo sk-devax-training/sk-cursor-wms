@@ -14,7 +14,7 @@ Cursor를 활용해 창고관리 시스템(WMS)을 구현하는 실습입니다.
 
 ## 시작하기
 
-1. [프로그램 목록·다운로드](docs/00.guide/setup/00-downloads.md)와 [Cursor 설치·첫 실행](docs/00.guide/setup/00-cursor.md)을 따라 준비한 뒤 이 저장소 루트를 Cursor에서 엽니다.
+1. 교육 안내 페이지의 환경설정 가이드(프로그램 목록·다운로드, Cursor 설치·첫 실행)를 따라 준비한 뒤 이 저장소 루트를 Cursor에서 엽니다.
 2. [실습 시작 안내](docs/00.guide/START-HERE.md)에서 시작 상태를 확인합니다.
 3. [실습 수행 순서와 환경 준비](docs/00.guide/PRACTICE-ORDER.md)를 따라 분석 → DB 모델링 → Java·Gradle·DB 접속·MCP·Live Server 준비를 진행합니다.
 4. [08번 순차 개발](docs/00.guide/08-sequential-dev.md)의 `@db-architect`로 모델 적용·검증을 마친 뒤 UI·백엔드·프론트엔드 개발을 이어 갑니다.
@@ -33,7 +33,7 @@ Cursor에서 PostgreSQL MCP를 쓰려면 [MCP 설정 매뉴얼](docs/00.guide/11
 
 - `.cursor/`: Rules 7종, Commands 6종, Skills 2종, Agents 8종과 Hooks 예시
 - `backend/`: Gradle 기반, 실행 설정 예시. 애플리케이션 소스 미작성
-- `frontend/`: Vue 3 CDN SPA (`index.html`, `views/`, `components/`)
+- `frontend/`: Vue 3 CDN SPA 작성 위치. 시작 시 비어 있으며 실습에서 `index.html`, `views/`, `components/`를 만든다
 - `database/`: DDL·시드·DB 검증 도구
 - `docs/`: 기본 PRD, 개발 표준, 실습 가이드
 - `scripts/`: Bash 기반 기동·종료·API 검증 도구. 구현 완료 후 사용
