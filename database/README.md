@@ -21,7 +21,7 @@
 - `seeds/` 공통코드 → 기준정보 → 전이 규칙 → 샘플 순. Lab 3에서 만든다
 - `migrations/` 기준 모델 확정 뒤의 변경 이력 `YYYYMMDD_NNN_설명.sql`
 - `tools/std_check.sql` 표준 자동 점검(위반 0 = PASS), `tools/reset_schema.sql` 확정 전 초기화
-- `docs/` ERD·테이블 정의서 (이번 차수 선택)
+- `docs/` ERD·테이블 정의서 (선택)
 - `reports/` 로컬 점검 결과(커밋 제외)
 
 ## Lab 0. 접속 확인 (5분)

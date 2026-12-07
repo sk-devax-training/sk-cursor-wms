@@ -4,7 +4,7 @@
 
 ## 실습 소개
 
-Cursor를 활용해 창고관리 시스템(WMS)을 구현하는 실습입니다. Java 소스와 프론트엔드 구현, DDL·시드·초기화 SQL은 실습 과정에서 작성합니다.
+Cursor(Grok Build 앱, 3.24.18 이상)를 활용해 창고관리 시스템(WMS)을 구현하는 실습입니다. Java 소스와 프론트엔드 구현, DDL·시드·초기화 SQL은 실습 과정에서 작성합니다.
 
 - 백엔드: Java 21, Spring Boot 3.5.4, MyBatis, Gradle Wrapper
 - 패키지·Gradle group: `com.execnt.wms`
@@ -14,7 +14,7 @@ Cursor를 활용해 창고관리 시스템(WMS)을 구현하는 실습입니다.
 
 ## 시작하기
 
-1. 교육 안내 페이지의 환경설정 가이드(프로그램 목록·다운로드, Cursor 설치·첫 실행)를 따라 준비한 뒤 이 저장소 루트를 Cursor에서 엽니다.
+1. 교육 안내 페이지의 환경설정 가이드(프로그램 목록·다운로드, Cursor 설치·첫 실행)를 따라 준비한 뒤 이 저장소 루트를 Cursor에서 엽니다. ZIP으로 받았으면 압축을 푼 폴더를 엽니다.
 2. [실습 시작 안내](docs/00.guide/START-HERE.md)에서 시작 상태를 확인합니다.
 3. [실습 수행 순서와 환경 준비](docs/00.guide/PRACTICE-ORDER.md)를 따라 분석 → DB 모델링 → Java·Gradle·DB 접속·MCP·Live Server 준비를 진행합니다.
 4. [08번 순차 개발](docs/00.guide/08-sequential-dev.md)의 `@db-architect`로 모델 적용·검증을 마친 뒤 UI·백엔드·프론트엔드 개발을 이어 갑니다.

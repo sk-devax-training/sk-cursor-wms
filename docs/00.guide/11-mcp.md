@@ -36,7 +36,7 @@ OS 키링 (Windows: 자격 증명 관리자)
 
 ## 3. 사전 요건
 
-- **Node.js**와 `npx` (패키지를 매번 `-y`로 받아 실행)
+- **Node.js 22 이상**과 `npx` (패키지를 매번 `-y`로 받아 실행)
 - **Cursor**에서 MCP 기능 사용 가능한 버전
 - 실습 DB에 **허용된 네트워크**에서 TLS(`sslmode=require`)로 접속 가능한 상태
 - DBeaver 등으로 한 번 접속 테스트를 마친 Host·Database·Username·Password
@@ -146,7 +146,7 @@ postgres MCP로 database/schemas/wms_ddl.sql 내용을 내 wms01 DB에 적용해
 직접 실행 전에 적용할 문장 종류(DDL/DML)를 짧게 요약해줘.
 ```
 
-운영 DB가 아닌 **본인 실습 DB**에만 적용한다.
+운영 DB가 아닌 **본인 실습 DB**에만 적용한다. 쓰기 권한 계정은 본인 개발 DB에만 쓴다(실습: `studentNN` → `wmsNN`).
 
 ## 8. 에이전트가 쓰는 도구 (요약)
 
@@ -183,5 +183,7 @@ Headless·CI처럼 키링을 쓸 수 없는 환경은 공식 문서의 `PGSQL_MC
 ## 11. 핵심 포인트
 
 MCP는 에이전트에게 **DB에 손대는 도구**를 준다. Rules와 Hooks가 코드·명령을 제한하더라도, MCP `modify`로 DDL이 실행될 수 있으므로 **본인 DB·본인 프로필**만 쓰고, 비밀번호는 키링에만 둔다. 팀 저장소에는 `mcp.json.example`만 두고, 실제 Host·계정·프로필은 각자 로컬에서 등록한다.
+
+실무 원칙: MCP 연결은 개발 DB에만 한다. 운영·공용 DB는 조회 전용 계정으로만 연결한다.
 
 → 이전: [10-change-request.md](10-change-request.md) · 선택 과제 · DB: [DB-CONNECT.md](DB-CONNECT.md)
