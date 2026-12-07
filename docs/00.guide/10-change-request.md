@@ -14,7 +14,7 @@
 |---|---|---|---|
 | 1. 접수 | 요청을 한 문장 명세로 바꾼다 | "이 요청의 입력·출력·제약을 정리해줘" | 컬럼 의미, 필수 여부, 길이 |
 | 2. 영향 파악 | 바뀌는 파일 목록을 먼저 만든다 | "@wms_ddl.sql 기준으로 이 컬럼 추가가 영향을 주는 테이블·DTO·Mapper·API·화면 파일을 목록으로" | 목록을 저장해 두고 6단계에서 실제 수정 파일과 비교 |
-| 3. 마이그레이션 | `database/migrations/20261029_001_add_contact_tel_to_inbound_order.sql` 작성 | 06-database Rule이 자동으로 붙는다 | `ALTER TABLE ... ADD COLUMN` + `COMMENT ON COLUMN`, 직접 DB 실행 금지 |
+| 3. 마이그레이션 | `database/migrations/YYYYMMDD_001_add_contact_tel_to_inbound_order.sql` 작성 (YYYYMMDD는 실습 당일, 예: `20261211_001_…`) | 06-database Rule이 자동으로 붙는다 | `ALTER TABLE ... ADD COLUMN` + `COMMENT ON COLUMN`, 직접 DB 실행 금지 |
 | 4. 기준 DDL 동기화 | `database/schemas/wms_ddl.sql`에 같은 컬럼을 **공통 컬럼 뒤에** 추가, 데이터 사전 갱신 | "마이그레이션과 기준 DDL이 같은지 비교해줘" | `std_check` PASS |
 | 5. 백엔드·화면 반영 | DTO, Mapper(XML), API 응답, 목록·상세 화면 | 2단계 목록대로 한 파일씩 | 다른 기능 파일을 건드리지 않았는가 |
 | 6. 검증 | 시드 조회, 상태 전이 회귀 | "기존 상태 전이 테스트를 다시 돌려줘" | 2단계 목록과 실제 수정 파일 비교 |
@@ -31,7 +31,7 @@
 
 ## 4. 확인 포인트
 
-- DB에 직접 ALTER 하지 않고 `migrations/20261029_001_*.sql`로 남겼는가
+- DB에 직접 ALTER 하지 않고 `migrations/{당일날짜}_001_*.sql`로 남겼는가
 - 기준 DDL `wms_ddl.sql`에도 같은 컬럼이 공통 컬럼 뒤에 추가됐는가
 - `std_check` PASS 유지 (COMMENT, 길이, 명명)
 - 기존 기능(상태 전이, 대시보드)이 그대로 동작하는가
