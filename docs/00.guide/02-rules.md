@@ -48,7 +48,7 @@ alwaysApply: false
 
 ```yaml
 ---
-description: "Cursor Rule 작성 기준 – 목표 한 문장, globs 범위, 500줄 상한, Rule·Reasoning·예시 구조, MUST·SHOULD 어휘. Rule을 새로 쓰거나 고칠 때 적용 (출처: 사내 운영 프로젝트 2026-01, WMS 저장소용 한글화)"
+description: "Cursor Rule 작성 기준 – 목표 한 문장, globs 범위, 500줄 상한, Rule·Reasoning·예시 구조, MUST·SHOULD 어휘. Rule을 새로 쓰거나 고칠 때 적용"
 globs: []
 alwaysApply: false
 ---

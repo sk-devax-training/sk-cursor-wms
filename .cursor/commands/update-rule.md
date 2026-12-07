@@ -5,7 +5,7 @@
 
 # 규칙 수정/추가 커맨드
 
-> 출처: 사내 운영 프로젝트 AI Coding 자산(2026-01)의 `/update-rule`을 WMS 저장소 Rule 목록에 맞춰 조정. 수정안은 `00-rule-authoring.mdc` 기준을 따른다.
+> 수정안은 `00-rule-authoring.mdc` 기준을 따른다.
 
 ## 작업 지시
 

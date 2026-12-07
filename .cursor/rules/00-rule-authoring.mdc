@@ -1,5 +1,5 @@
 ---
-description: "Cursor Rule 작성 기준 – 목표 한 문장, globs 범위, 500줄 상한, Rule·Reasoning·예시 구조, MUST·SHOULD 어휘. Rule을 새로 쓰거나 고칠 때 적용 (출처: 사내 운영 프로젝트 2026-01, WMS 저장소용 한글화)"
+description: "Cursor Rule 작성 기준 – 목표 한 문장, globs 범위, 500줄 상한, Rule·Reasoning·예시 구조, MUST·SHOULD 어휘. Rule을 새로 쓰거나 고칠 때 적용"
 globs: []
 alwaysApply: false
 ---
@@ -7,7 +7,7 @@ alwaysApply: false
 <!--
 [목적] Rule을 새로 쓰거나 고칠 때 따르는 작성 기준. /update-rule 커맨드가 이 기준으로 수정안을 만든다.
 [작동] Apply Intelligently. Rule 작성·수정 요청을 감지하면 description을 보고 로드된다.
-[출처] 사내 운영 프로젝트 AI Coding 자산(2026-01)의 Rule Authoring Guidelines. 기준은 그대로 두고 예시만 이 저장소의 Java·MyBatis·Vue에 맞게 바꿨다.
+[참고] 예시는 이 저장소의 Java·MyBatis·Vue 기준이다.
 -->
 
 # Rule 작성 기준
