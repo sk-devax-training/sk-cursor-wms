@@ -1,310 +1,199 @@
 ---
-description: "Cursor Rule 작성 기준 – 목표 한 문장, globs 범위, 500줄 상한, Rule·Reasoning·예시 구조, MUST·SHOULD 어휘. Rule을 새로 쓰거나 고칠 때 적용 (출처: mySUNI 2026-01)"
+description: "Cursor Rule 작성 기준 – 목표 한 문장, globs 범위, 500줄 상한, Rule·Reasoning·예시 구조, MUST·SHOULD 어휘. Rule을 새로 쓰거나 고칠 때 적용"
+globs: []
 alwaysApply: false
 ---
 
-# Rule Authoring Guidelines
+<!--
+[목적] Rule을 새로 쓰거나 고칠 때 따르는 작성 기준. /update-rule 커맨드가 이 기준으로 수정안을 만든다.
+[작동] Apply Intelligently. Rule 작성·수정 요청을 감지하면 description을 보고 로드된다.
+[참고] 예시는 이 저장소의 Java·MyBatis·Vue 기준이다.
+-->
 
-Create concise, actionable rules that enhance reusability and maintain consistency across teams and projects.
+# Rule 작성 기준
 
-## Goals and Scope
+Rule은 짧고 바로 실행할 수 있게 쓴다. 팀과 프로젝트가 같은 Rule을 재사용할 수 있어야 한다.
 
-### Define Clear Objectives
+## 1. 목표와 범위
 
-- **State the rule's goal in one clear sentence.**
-- **Limit scope** using file patterns (globs) or task types.
-- **Verify no duplication or conflicts** with existing rules.
+- Rule의 목표를 **한 문장**으로 쓴다.
+- 적용 범위를 파일 패턴(globs)이나 작업 유형으로 **좁힌다**.
+- 기존 Rule과 **중복되거나 충돌하지 않는지** 확인한다.
 
-### Scope Definition
+범위는 다음 셋 중 하나 이상으로 정한다.
 
-Rules should specify:
-- **File patterns**: Use globs like `**/*.tsx`, `apps/**/components/**`
-- **Task types**: e.g., "when creating React components", "when writing API hooks"
-- **Context**: Specific directories, frameworks, or domains
+| 범위 | 예 |
+|---|---|
+| 파일 패턴 | `backend/src/main/java/**/*.java`, `database/**/*.sql` |
+| 작업 유형 | "상태 전이 로직을 구현할 때", "새 API를 만들 때" |
+| 맥락 | 특정 디렉터리, 프레임워크, 업무 도메인 |
 
-## Length and Structure
+## 2. 길이와 구조
 
-### Keep Rules Concise
+- **500줄 미만**으로 유지한다. 넘으면 Rule을 나눈다.
+- 읽는 순서는 제목 → 배경·의도 → 구체 지침 → 예시·참조로 둔다.
+- 명령형으로 쓰고 불필요한 설명을 줄인다.
 
-- **Maintain under 500 lines**; split into multiple rules if larger.
-- **Follow reading flow**: Title → Background/Intent → Specific Guidelines → Examples/References
-- **Use imperative voice** and minimize unnecessary explanations.
+절 하나의 기본 틀은 다음과 같다.
 
-### Structure Template
+````markdown
+## [절 제목]
 
-```markdown
-## [Section Title]
-
-**Rule:** [One clear, actionable statement]
+**Rule:** [실행할 수 있는 문장 하나]
 
 **Reasoning:**
-- [Why this rule exists]
-- [What problem it solves]
+- [이 Rule이 있는 이유]
+- [해결하는 문제]
 
-#### Recommended Pattern:
+#### 권장 패턴:
 
-[Code example showing the correct approach]
+[올바른 방법을 보여 주는 코드]
 
-#### Anti-Pattern:
+#### 금지 패턴:
 
-[Code example showing what to avoid]
-```
+[피해야 할 코드]
+````
 
-## Clarity and Actionability
+## 3. 명확성과 실행 가능성
 
-### Use Verifiable Criteria
+- "가능하면", "적절히", "필요 시" 같은 **모호한 표현을 쓰지 않는다**.
+- 단정 어휘를 쓴다: **MUST**(반드시), **SHOULD**(권장), **MUST NOT**(금지), **SHOULD NOT**(비권장).
+- Rule을 바로 적용할 수 있게 **코드 예시**를 넣는다.
 
-- **Avoid ambiguous expressions** like "when possible", "appropriately", "as needed"
-- **Use decisive language**: "MUST", "SHOULD", "MUST NOT", "SHOULD NOT"
-- **Include code examples** showing how to apply the rule immediately
+| 나쁜 예 | 좋은 예 |
+|---|---|
+| "가능하면 Service에서 트랜잭션을 건다" | "상태를 바꾸는 Service 메서드는 MUST `@Transactional`을 붙인다" |
+| "입력값을 적절히 검증한다" | "Controller는 MUST 필수 파라미터 누락을 검사하고 `success: false`로 응답한다" |
+| "SQL은 되도록 XML에 둔다" | "SQL은 MUST MyBatis XML에만 쓴다. Java 소스에 SQL 문자열을 MUST NOT 둔다" |
 
-### Actionable Language Examples
+## 4. 적용 방식 선택
 
-**Bad:**
-- "Try to use TypeScript when possible"
-- "Consider validating inputs appropriately"
-- "It's good to add error handling"
+Rule의 목적에 맞는 방식을 고른다.
 
-**Good:**
-- "All new files MUST use TypeScript"
-- "All external inputs MUST be validated using a schema (Zod/Yup)"
-- "All async functions MUST include error handling"
+| 방식 | 설정 | 쓰는 경우 |
+|---|---|---|
+| Always Apply | `alwaysApply: true` | 모든 대화에 필요한 전역 지침. 토큰을 항상 쓰므로 최소로 둔다 |
+| Apply Intelligently | `alwaysApply: false`, `globs: []`, description 필수 | 파일 패턴으로 못 잡지만 특정 작업에 필요한 지침 |
+| Auto-attach | `alwaysApply: false`, `globs` 지정 | 특정 파일 유형·디렉터리에만 해당하는 지침 |
+| Manual | description 없이 `@Rule이름`으로 호출 | 비용이 크거나 일회성인 절차(대규모 리팩터링, 마이그레이션 안내) |
 
-## Application Method Selection
-
-Choose the appropriate application type based on the rule's purpose:
-
-### Always Apply (`alwaysApply: true`)
-
-**Use when:** The rule contains universal guidelines needed in every chat session.
-
-**Example:** Core coding standards, architectural principles, team-wide conventions.
-
-### Apply Intelligently (`alwaysApply: false` with description)
-
-**Use when:** The rule is relevant to specific contexts but not always needed.
-
-**Best practice:** Write a clear `description` that helps the AI determine relevance.
+이 저장소의 예시는 다음과 같다.
 
 ```yaml
 ---
-description: "React component patterns and prop validation standards"
+description: "MyBatis XML SQL 패턴 – 형식, 동적 SQL, namespace, resultType/parameterType 규칙"
+globs: ["backend/**/mapper/**/*.xml"]
 alwaysApply: false
 ---
 ```
 
-### Apply to Specific Files (`globs`)
+- Always Apply는 `01-project-context.mdc` **하나만** 둔다.
+- description은 Agent가 로드 여부를 판단하는 근거다. 무엇을 다루는지와 언제 적용하는지를 함께 쓴다.
 
-**Use when:** The rule only applies to certain file types or directories.
+## 5. 재사용과 참조
 
-**Example:**
-```yaml
+- 반복해서 쓰는 프롬프트는 Rule로 올려 재사용한다.
+- 큰 Rule은 표준·절차·템플릿으로 쪼개고 서로 참조한다.
+- 외부 문서와 스크립트는 **상대 경로**로 참조해 저장소와 함께 버전 관리한다.
+
+```markdown
+상세 표준은 docs/99.references/coding-standards.md를 따른다.
+템플릿은 .cursor/skills/api-scaffolding/references/TemplateController.java를 참고한다.
+```
+
+## 6. 예시
+
+- 모든 Rule은 MUST 실제 사례에 가까운 예시를 **하나 이상** 포함한다.
+- 올바른 패턴과 잘못된 패턴을 함께 보이면 효과가 크다.
+- 참조 파일은 경로를 명시한다.
+
+````markdown
+#### 권장 패턴:
+
+```java
+@Transactional
+public Map<String, Object> confirmInbound(String orderNo, String userId) {
+    statusTransitionService.validateTransition("INBOUND", fromStatus, toStatus);
+    inboundOrderMapper.updateStatus(orderNo, toStatus, userId);
+    orderStatusHistoryMapper.insertHistory(orderNo, fromStatus, toStatus, userId);
+    return Map.of("success", true, "data", orderNo);
+}
+```
+
+#### 금지 패턴:
+
+```java
+// 전이 검증 없이 상태를 바꾸고 이력도 남기지 않는다
+public void confirmInbound(String orderNo) {
+    inboundOrderMapper.updateStatus(orderNo, "90", "system");
+}
+```
+````
+
+## 7. 우선순위와 강제
+
+Rule이 충돌하면 **Team → Project → User** 순으로 따른다.
+
+| 구분 | 내용 | 우선순위 |
+|---|---|---|
+| Team Rule | 조직 공통 표준 | 가장 높음 |
+| Project Rule | 저장소별 규약(`.cursor/rules/`) | 중간 |
+| User Rule | 개인 설정 | 가장 낮음 |
+
+- 강제(Enforce)는 준수가 필수인 경우에만 쓴다.
+- 보안 통제는 코딩 스타일 Rule과 분리한다.
+- 대부분의 개발 관행은 강제보다 안내로 다룬다. 지켰는지는 점검 도구(`/run-sql-check`, `database/tools/std_check.sql`)와 리뷰로 확인한다.
+
+## 8. 확정 전 점검표
+
+- [ ] 목표를 한 문장으로 썼다
+- [ ] 범위(globs 또는 작업 유형)를 좁혔다
+- [ ] 지침이 검증 가능하고 모호한 표현이 없다
+- [ ] 예시 또는 참조가 있다
+- [ ] 다른 Rule과 중복·충돌하지 않는다
+- [ ] 적용 방식(Always·Intelligently·Auto-attach·Manual)이 목적에 맞다
+- [ ] 500줄 미만이거나 여러 Rule로 나눴다
+
+## 9. 빠른 템플릿
+
+````markdown
 ---
-description: "Component styling conventions"
+description: "[이 Rule이 다루는 내용과 적용 시점 한 문장]"
+globs: ["패턴1", "패턴2"]
 alwaysApply: false
-globs: ["**/*.tsx", "**/components/**"]
----
-```
-
-### Apply Manually (`@mention`)
-
-**Use when:** The rule is specialized, high-cost, or requires explicit invocation.
-
-**Example:** Complex refactoring workflows, migration guides, one-time procedures.
-
-## Reusability and References
-
-### Promote Reusable Patterns
-
-- **Elevate repeated prompts** to rules for reuse
-- **Modularize large rules** into templates/workflows/standards and cross-reference
-- **Reference external docs/scripts** using relative paths for unified version control
-
-### Reference Format
-
-```markdown
-See @examples/frontend/component-template.tsx for a complete example.
-
-Reference @scripts/validation/schema.ts for validation patterns.
-```
-
-## Examples and Templates
-
-### Include Practical Examples
-
-- **Every rule MUST include at least one real-world example**
-- **Link to reference files** explicitly using `@filename` syntax
-- **Show both correct and incorrect patterns** when helpful
-
-### Example Structure
-
-```markdown
-#### Recommended Pattern:
-
-```typescript
-// Clear, correct implementation
-export function Component() {
-  // ... implementation
-}
-```
-
-#### Anti-Pattern:
-
-```typescript
-// What to avoid
-export function Component() {
-  // ... problematic implementation
-}
-```
-```
-
-## Team Rules and Priority
-
-### Priority Order
-
-When rules conflict, priority is: **Team → Project → User**
-
-- **Team rules**: Organization-wide standards (highest priority)
-- **Project rules**: Repository-specific conventions
-- **User rules**: Personal preferences (lowest priority)
-
-### Compliance and Enforcement
-
-- **Use Enforce sparingly** - only when compliance is mandatory
-- **Security controls** should be separate from coding style rules
-- **Prefer guidance over enforcement** for most development practices
-
-## Validation Checklist
-
-Before finalizing a rule, verify:
-
-- [ ] **Goal is clearly defined** in one sentence
-- [ ] **Scope is specific** (globs/task types are narrowed)
-- [ ] **Guidelines are verifiable** and avoid ambiguous expressions
-- [ ] **Examples/references are included**
-- [ ] **No duplication or conflicts** with other rules
-- [ ] **Application method** (Always/Intelligent/Specific/Manual) is appropriate
-- [ ] **Under 500 lines** or properly split into multiple rules
-
-## Quick Reference Template
-
-```markdown
----
-description: "[One-sentence description of what this rule covers]"
-alwaysApply: [true|false]
-[globs: ["pattern1", "pattern2"]] # Optional
 ---
 
-# [Rule Title]
+# [Rule 제목]
 
-[Brief background explaining why this rule exists]
+[이 Rule이 필요한 배경 한두 문장]
 
-## [Section 1]
+## [절 1]
 
-**Rule:** [Clear, actionable statement]
+**Rule:** [실행할 수 있는 문장]
 
 **Reasoning:**
-- [Why this matters]
-- [What problem it solves]
+- [이유]
+- [해결하는 문제]
 
-#### Recommended Pattern:
+#### 권장 패턴:
 
-[Code example]
+[코드 예시]
 
-#### Anti-Pattern:
+#### 금지 패턴:
 
-[What to avoid]
+[피해야 할 코드]
 
-## [Section 2]
+## 참조
 
-[Repeat structure...]
+- docs/99.references/[관련 표준].md
+- .cursor/skills/[관련 스킬]/references/[템플릿]
+````
 
-## References
+## 10. 파일 규약
 
-- @examples/[relevant-file].tsx
-- @scripts/[relevant-script].ts
-```
+- 위치: `.cursor/rules/`
+- 파일명: `NN-kebab-case.mdc` (예: `07-batch-job.mdc`). 번호는 기존 Rule 다음 순번을 쓴다.
+- 확장자는 MUST `.mdc`. `globs`는 MUST 배열 형식(`[]` 또는 `["패턴"]`).
+- 예시·스크립트는 Rule 본문에 길게 넣지 않고 `docs/99.references/`나 Skill의 `references/`에 둔다.
 
-## Example Rule
-
-```markdown
----
-description: "Frontend component standards and API input validation guidelines"
-alwaysApply: false
-globs: ["**/*.tsx", "**/components/**"]
----
-
-# Frontend Component Standards
-
-### Components
-
-**Rule:** All new files MUST use TypeScript.
-
-**Rule:** React components MUST use functional components as the default.
-
-**Rule:** Props MUST have explicit types declared, and optional props MUST provide default values.
-
-#### Recommended Pattern:
-
-```tsx
-interface ButtonProps {
-  label: string;
-  onClick: () => void;
-  disabled?: boolean;
-}
-
-export function Button({ label, onClick, disabled = false }: ButtonProps) {
-  return (
-    <button onClick={onClick} disabled={disabled}>
-      {label}
-    </button>
-  );
-}
-```
-
-### Input Validation
-
-**Rule:** All external inputs MUST be validated using a schema (Zod/Yup).
-
-**Rule:** Duplicate validation at network/storage boundaries is allowed.
-
-#### Recommended Pattern:
-
-```typescript
-import { z } from "zod";
-
-const UserSchema = z.object({
-  name: z.string().min(1),
-  email: z.string().email(),
-  age: z.number().int().min(18),
-});
-
-type User = z.infer<typeof UserSchema>;
-
-async function createUser(input: unknown): Promise<User> {
-  return UserSchema.parse(input);
-}
-```
-
-## References
-
-- @examples/frontend/component-template.tsx
-- @examples/validation/schema.ts
-```
-
-## Metadata Hints
-
-### File Organization
-
-- **Project rules**: Place in `.cursor/rules/`
-- **File naming**: Use kebab-case: `rule-authoring-guidelines.mdc`
-- **Examples/scripts**: Separate into `examples/` or `scripts/` directories
-- **Use globs** when scope is clearly defined for specific directories
-
-### Best Practices
-
-1. **Start with description** - Helps AI determine relevance
-2. **Use alwaysApply sparingly** - Only for truly universal rules
-3. **Include examples** - Makes rules immediately actionable
-4. **Cross-reference** - Link to related rules and examples
-5. **Keep focused** - One rule per concern or domain
+정리하면 다섯 가지다. description부터 쓴다. Always Apply는 아낀다. 예시를 넣는다. 관련 Rule과 문서를 참조로 잇는다. Rule 하나는 관심사 하나만 다룬다.

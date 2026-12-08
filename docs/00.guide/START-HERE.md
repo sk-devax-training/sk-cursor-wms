@@ -2,7 +2,7 @@
 
 ## 처음 준비한다면
 
-먼저 [프로그램 목록과 공식 다운로드 링크](setup/00-downloads.md)를 확인하고 [Cursor 다운로드·설치·첫 실행](setup/00-cursor.md)을 따라 실습 폴더를 엽니다. 설치된 도구는 다시 설치하지 않고 버전과 실행 여부를 확인합니다.
+먼저 교육 안내 페이지의 환경설정 가이드에서 프로그램 목록과 공식 다운로드 링크를 확인하고, Cursor 다운로드·설치·첫 실행 안내를 따라 실습 폴더를 엽니다. 설치된 도구는 다시 설치하지 않고 버전과 실행 여부를 확인합니다.
 
 ## 실습 흐름
 
@@ -32,13 +32,13 @@ DB 설계는 db-architect 또는 모델링 실습으로 진행합니다. 확정�
 
 ## 환경
 
-Java 21 및 Git이 필요합니다. Gradle은 Wrapper를 사용합니다(설치·`bootRun`·문제 해결: [Gradle 매뉴얼](13-gradle.md)). Bash 스크립트는 Git Bash/WSL 등의 환경에서 실행합니다. Hooks의 일부는 Python을 필요로 합니다. 프론트는 현재 CDN 규약이므로 Node.js는 기본 실행 필수가 아니며, 선택 MCP와 포맷 도구를 사용하는 경우에만 별도 확인합니다.
+Java 21, Node.js 22 이상(PostgreSQL MCP 실행), DBeaver가 필요합니다. Git은 선택입니다. 실습 자료를 ZIP으로 받으면 Git 없이 진행하고, 커밋 단계는 건너뜁니다. Gradle은 Wrapper를 사용합니다(설치·`bootRun`·문제 해결: [Gradle 매뉴얼](13-gradle.md)). Bash 스크립트는 Git Bash/WSL 등의 환경에서 실행합니다. Hooks의 일부는 Python을 필요로 합니다. 프론트는 CDN 규약이라 빌드에는 Node.js를 쓰지 않습니다.
 
 DB 접속 주소·계정·비밀번호는 강사가 별도로 안내합니다. 접속 방법은 [DB 접속 안내](DB-CONNECT.md)를 참고하세요. `application.yml` 예시를 복사한 뒤 셸 또는 IDE에서 `SPRING_DATASOURCE_*` 환경변수를 설정합니다. DB 객체를 자동 생성하거나 적용하는 설정은 포함하지 않습니다. (선택) 에이전트가 DB 도구를 쓰게 하려면 [MCP 설정](11-mcp.md)을 진행합니다. 프론트 실행은 [Live Server 매뉴얼](12-live-server.md)을 참고합니다.
 
-## 모델 정책 (Cursor Premium $30 포함 사용량 안에서 끝내기)
+## 모델 정책 (Premium 포함 사용량 안에서 끝내기)
 
-실습 플랜은 Cursor Premium($30/월)이다. 포함 사용량은 Cursor 모델(Composer·Grok)에만 적용되고 주 단위로 다시 채워진다. 실습은 전 단계를 Composer 2.5로 한다. Claude·GPT·Gemini 같은 외부 모델은 선불 크레딧이 따로 필요하므로 실습에서는 쓰지 않는다.
+실습 플랜은 Premium(월 45,000원)이다. 포함 사용량은 Cursor 모델(Composer·Grok)에만 적용되고 주 단위로 다시 채워진다. 실습은 전 단계를 Composer 2.5로 한다. Claude·GPT·Gemini 같은 외부 모델은 선불 크레딧이 따로 필요하므로 실습에서는 쓰지 않는다.
 
 | 단계 | 모델 | 이유 |
 |---|---|---|

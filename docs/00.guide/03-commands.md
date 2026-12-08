@@ -27,7 +27,7 @@ Rules(`.mdc`)와 달리 YAML 프론트매터가 아닌 HTML 주석을 사용하�
 
 ## 3. 프로젝트에 구성된 Commands
 
-`.cursor/commands/` 폴더에 5개의 커맨드 파일이 제공되어 있다.
+`.cursor/commands/` 폴더에 6개의 커맨드 파일이 제공되어 있다.
 
 ### 3.1 `create-api.md` — `/create-api`
 
@@ -68,11 +68,15 @@ Rules(`.mdc`)와 달리 YAML 프론트매터가 아닌 HTML 주석을 사용하�
 
 ### 3.4 `run-sql-check.md` — `/run-sql-check`
 
-`database/` 디렉터리의 SQL 파일 품질을 점검하는 커맨드다. `06-database.mdc` 표준(대리키 `{테이블}_id`, 명명, COMMENT) 준수, 컬럼명 `snake_case` 준수, 공통 컬럼(`created_at`, `updated_at`, `created_by`, `updated_by`) 누락 여부, `DROP TABLE IF EXISTS` 사용 여부, INSERT 시 컬럼명 명시 여부, 실행 순서(`01_ddl` → `02_init_data`) 정합성을 확인한다.
+`database/` 디렉터리의 SQL 파일 품질을 점검하는 커맨드다. `06-database.mdc` 표준(대리키 `{테이블}_id`, 명명, COMMENT) 준수, 컬럼명 `snake_case` 준수, 공통 컬럼(`created_at`, `updated_at`, `created_by`, `updated_by`) 누락 여부, `DROP TABLE IF EXISTS` 사용 여부, INSERT 시 컬럼명 명시 여부, 실행 순서(`schemas/wms_ddl` → `seeds/seed_common_code` → `seed_master` → `seed_transition_rule` → `seed_sample_order`) 정합성, `database/tools/std_check.sql` 실행 결과(위반 0 = PASS)를 확인한다.
 
 ### 3.5 `git-commit.md` — `/git-commit`
 
-변경사항을 확인하고 Conventional Commits 형식으로 커밋하는 커맨드다. `git diff --stat`으로 변경 파일 목록 확인, `git diff`로 내용 파악, 타입별(`feat`, `fix`, `refactor`, `docs`, `chore`) 커밋 메시지 생성, 한국어 본문 작성, `git add .` + `git commit` 실행 순서로 진행한다.
+변경사항을 확인하고 Conventional Commits 형식으로 커밋하는 커맨드다. `git diff --stat`으로 변경 파일 목록 확인, `git diff`로 내용 파악, 타입별(`feat`, `fix`, `refactor`, `docs`, `chore`) 커밋 메시지 생성, 한국어 본문 작성, `git add .` + `git commit` 실행 순서로 진행한다. Git 없이 ZIP으로 받은 경우에는 쓰지 않는다.
+
+### 3.6 `update-rule.md` — `/update-rule`
+
+현재 대화에서 결과물이 기대와 달랐을 때 원인이 된 Rule을 찾아 고치는 커맨드다. 세션 분석(문제점·원인 Rule·개선 방향) → `.cursor/rules/` 7개 파일 중 관련 Rule 확인 → 현재 내용과 수정안·수정 이유 제시 → 사용자 승인 후 반영 순서로 진행한다. 수정안은 `00-rule-authoring.mdc`의 작성 기준을 따르며, 승인 전에는 Rule 파일을 바꾸지 않는다. 실습은 `10-change-request.md` 6절에서 한다.
 
 ### 요약 표
 
@@ -84,6 +88,7 @@ Rules(`.mdc`)와 달리 YAML 프론트매터가 아닌 HTML 주석을 사용하�
 | `code-review.md`   | `/code-review`   | 프로젝트 규칙 기반 코드 리뷰        |
 | `run-sql-check.md` | `/run-sql-check` | SQL 파일 품질 점검            |
 | `git-commit.md`    | `/git-commit`    | Conventional Commits 커밋 |
+| `update-rule.md`   | `/update-rule`   | 세션 분석 기반 Rule 수정·추가 |
 
 
 ## 4. 실습 — `/run-sql-check` 동작 확인
@@ -92,7 +97,7 @@ Rules(`.mdc`)와 달리 YAML 프론트매터가 아닌 HTML 주석을 사용하�
 
 ### 4.1 커맨드 목록 확인
 
-채팅 입력창에 `/`를 입력하여 위 5개 커맨드가 자동완성 목록에 나타나는지 확인한다. 목록에 보이지 않으면 `.cursor/commands/` 경로에 파일이 정확히 위치하는지 점검한다.
+채팅 입력창에 `/`를 입력하여 위 6개 커맨드가 자동완성 목록에 나타나는지 확인한다. 목록에 보이지 않으면 `.cursor/commands/` 경로에 파일이 정확히 위치하는지 점검한다.
 
 ### 4.2 테스트용 SQL 파일 생성
 
@@ -151,8 +156,8 @@ database/schemas/99_test_bad.sql 삭제
 
 ## 5. 완료 기준
 
-- `.cursor/commands/`에 5개 `.md` 파일이 있다.
-- 채팅에서 `/` 입력 시 5개 커맨드가 후보로 나타남을 확인했다
+- `.cursor/commands/`에 6개 `.md` 파일이 있다.
+- 채팅에서 `/` 입력 시 6개 커맨드가 후보로 나타남을 확인했다
 - `/run-sql-check`를 실행하여 테스트 SQL의 위반 사항이 검출되는 것을 확인했다
 - 테스트용 `99_test_bad.sql` 파일을 삭제했다
 

@@ -6,11 +6,20 @@
 INPUT=$(cat || true)
 [ -z "$INPUT" ] && echo '{"permission":"allow"}' && exit 0
 
-FILE=$(printf '%s' "$INPUT" | python3 -c "
+# stdin JSON에서 키 하나를 꺼낸다. python3가 없으면 python을 시도한다(Windows Git Bash 대응).
+json_get() {
+  local key="$1" py out
+  for py in python3 python; do
+    command -v "$py" > /dev/null 2>&1 || continue
+    out=$(printf '%s' "$INPUT" | "$py" -c "
 import sys, json
 d = json.load(sys.stdin)
-print(d.get('file_path') or '', end='')
-" 2>/dev/null) || FILE=""
+print(d.get('$key') or '', end='')
+" 2>/dev/null) && { printf '%s' "$out"; return 0; }
+  done
+  return 1
+}
+FILE=$(json_get file_path) || FILE=""
 
 [ -n "$FILE" ] || { echo '{"permission":"allow"}'; exit 0; }
 

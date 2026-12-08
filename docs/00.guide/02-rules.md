@@ -42,7 +42,20 @@ alwaysApply: false
 
 ## 4. 프로젝트에 구성된 Rules
 
-`.cursor/rules/` 폴더에 6개의 룰 파일이 제공되어 있다.
+`.cursor/rules/` 폴더에 7개의 룰 파일이 제공되어 있다. 프로젝트 규칙 6개(01~06)와 Rule 작성 기준 1개(00)다.
+
+### 4.0 `00-rule-authoring.mdc` — Apply Intelligently
+
+```yaml
+---
+description: "Cursor Rule 작성 기준 – 목표 한 문장, globs 범위, 500줄 상한, Rule·Reasoning·예시 구조, MUST·SHOULD 어휘. Rule을 새로 쓰거나 고칠 때 적용"
+globs: []
+alwaysApply: false
+---
+
+```
+
+코드가 아니라 Rule 자체를 쓰거나 고칠 때 로드되는 작성 기준이다. 목표 한 문장, 범위 한정, 500줄 상한, MUST·SHOULD 어휘, 권장·금지 패턴 예시, 적용 방식 선택 기준, 확정 전 점검표를 담고 있다. `/update-rule` 커맨드가 이 기준으로 수정안을 만든다.
 
 ### 4.1 `01-project-context.mdc` — Always Apply
 
@@ -55,7 +68,7 @@ alwaysApply: true
 
 ```
 
-모든 대화에 항상 주입되는 프로젝트 헌법이다. 기술 스택(Java 21, Spring Boot 3.x, MyBatis, PostgreSQL 17, Vue 3 CDN, Element Plus, Tailwind CSS 3), 패키지 구조(`com.execnt.wms`), DB 스키마 규약(`wms` 스키마, 접두어 없음), 레이어 호출 방향(Controller → Service → Mapper), API 응답 형식(`ApiResponse<T>`) 등 프로젝트 전역 규칙을 담고 있다.
+모든 대화에 항상 주입되는 프로젝트 헌법이다. 기술 스택(Java 21, Spring Boot 3.x, MyBatis, PostgreSQL 17, Vue 3 CDN, Element Plus, Tailwind CSS 3), 패키지 구조(`com.execnt.wms`), DB 스키마 규약(`wms` 스키마, 접두어 없음), 레이어 호출 방향(Controller → Service → Mapper), API 응답 형식(`success`·`data` 키를 가진 `Map<String, Object>`) 등 프로젝트 전역 규칙을 담고 있다.
 
 ### 4.2 `02-java-backend.mdc` — Auto‑attach
 
@@ -127,6 +140,7 @@ alwaysApply: false
 
 | 파일                         | 적용 모드               | 트리거                                 |
 | -------------------------- | ------------------- | ----------------------------------- |
+| `00-rule-authoring.mdc`    | Apply Intelligently | 에이전트 판단 (Rule 작성·수정 시)             |
 | `01-project-context.mdc`   | Always Apply        | 모든 대화                               |
 | `02-java-backend.mdc`      | Auto‑attach         | `backend/src/main/java/**/*.java`   |
 | `03-mybatis-mapper.mdc`    | Auto‑attach         | `backend/**/mapper/**/*.xml`        |
@@ -137,7 +151,7 @@ alwaysApply: false
 
 ## 5. 실습 — 적용 모드 확인
 
-첫 번째로 `.cursor/rules/` 폴더에서 6개 `.mdc` 파일을 각각 열어 프론트매터의 `alwaysApply`, `globs`, `description` 조합을 확인하고 위 요약 표와 대조한다.
+첫 번째로 `.cursor/rules/` 폴더에서 7개 `.mdc` 파일을 각각 열어 프론트매터의 `alwaysApply`, `globs`, `description` 조합을 확인하고 위 요약 표와 대조한다.
 
 두 번째로 Auto‑attach 동작을 체험한다. `backend/src/main/java/` 아래 아무 `.java` 파일을 열고 에이전트에게 "이 파일의 계층 규칙과 네이밍 컨벤션을 설명해 줘"라고 질문한다. 응답에 `02-java-backend.mdc`의 내용(Controller/Service/Mapper 어노테이션, 네이밍 등)이 반영되어 있으면 Auto‑attach가 정상 작동하는 것이다.
 
@@ -145,7 +159,7 @@ alwaysApply: false
 
 ## 6. 완료 기준
 
-- 6개 룰 파일의 파일명, 적용 모드, 트리거 조건을 설명할 수 있다
+- 7개 룰 파일의 파일명, 적용 모드, 트리거 조건을 설명할 수 있다
 - 프론트매터의 세 필드(`description`, `globs`, `alwaysApply`) 조합이 네 가지 적용 모드를 결정하는 방식을 이해한다
 - Auto‑attach와 Apply Intelligently의 차이를 실습으로 확인했다
 
