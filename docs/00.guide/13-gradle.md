@@ -51,7 +51,7 @@ IDE·Gradle이 같은 JDK를 쓰도록 **JAVA_HOME**을 맞춥니다.
 
 | 변수 | 설명 |
 |------|------|
-| `SPRING_DATASOURCE_URL` | JDBC URL (`currentSchema=wms`, `sslmode=require` 등 강사 안내 반영) |
+| `SPRING_DATASOURCE_URL` | JDBC URL (`currentSchema=wms`, `sslmode=verify-full` 및 sslrootcert에 CA 인증서 절대경로 지정) |
 | `SPRING_DATASOURCE_USERNAME` | 학생 계정 (예: `student01`) |
 | `SPRING_DATASOURCE_PASSWORD` | 개별 비밀번호 |
 

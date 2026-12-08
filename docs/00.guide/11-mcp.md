@@ -38,7 +38,7 @@ OS 키링 (Windows: 자격 증명 관리자)
 
 - **Node.js 22 이상**과 `npx` (패키지를 매번 `-y`로 받아 실행)
 - **Cursor**에서 MCP 기능 사용 가능한 버전
-- 실습 DB에 **허용된 네트워크**에서 TLS(`sslmode=require`)로 접속 가능한 상태
+- 실습 DB에 **허용된 네트워크**에서 TLS(`sslmode=verify-full`)로 접속 가능한 상태
 - DBeaver 등으로 한 번 접속 테스트를 마친 Host·Database·Username·Password
 
 ## 4. mcp.json 만들기
@@ -80,7 +80,7 @@ OS 키링 (Windows: 자격 증명 관리자)
 
 ## 5. DB 연결 프로필 등록
 
-연결 정보는 **저장된 프로필 + OS 키링 비밀번호** 방식을 권장한다. URI에는 비밀번호를 넣지 않는다.
+연결 정보는 **저장된 프로필 + OS 키링 비밀번호** 방식을 권장한다. URI에는 비밀번호를 넣지 않는다. 예시의 /absolute/path/training-db-ca.crt를 배포본 CA 인증서의 절대경로로 바꾼다. URI의 공백은 %20으로 입력한다.
 
 ### 5.1 PowerShell 스크립트 (Windows)
 
@@ -90,7 +90,7 @@ OS 키링 (Windows: 자격 증명 관리자)
 # 예: 1번 학생, Host는 환경 공지 값
 .\database\tools\setup_postgres_mcp.ps1 `
   -ProfileName wms-lab `
-  -HostName "<환경 공지의 Host>" `
+  -HostName "3.39.227.126" `
   -Database wms01 `
   -User student01
 ```
@@ -101,7 +101,7 @@ OS 키링 (Windows: 자격 증명 관리자)
 
 ```powershell
 npx -y @microsoft/postgres-mcp connection add wms-lab `
-  "postgresql://student01@<Host>:5432/wms01?sslmode=require"
+  "postgresql://student01@3.39.227.126:5432/wms01?sslmode=verify-full&sslrootcert=/absolute/path/training-db-ca.crt"
 
 npx -y @microsoft/postgres-mcp connection set-password wms-lab
 
@@ -115,7 +115,7 @@ npx -y @microsoft/postgres-mcp connection list
 URI 대신 다음 형식도 사용할 수 있다.
 
 ```text
-host=<Host> port=5432 user=student01 dbname=wms01 sslmode=require
+host=3.39.227.126 port=5432 user=student01 dbname=wms01 sslmode=verify-full sslrootcert=/absolute/path/training-db-ca.crt
 ```
 
 ## 6. Cursor에서 MCP 활성화
