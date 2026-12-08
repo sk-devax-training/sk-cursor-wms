@@ -1,6 +1,6 @@
 # WMS 실습
 
-[GitHub 저장소](https://github.com/sk-devax-training/sk-cursor3-wms)
+[GitHub 저장소](https://github.com/sk-devax-training/sk-cursor-wms)
 
 ## 실습 소개
 
