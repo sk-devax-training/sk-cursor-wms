@@ -66,7 +66,7 @@ IDE·Gradle이 같은 JDK를 쓰도록 **JAVA_HOME**을 맞춥니다.
 ### 3.1 Windows (PowerShell / cmd)
 
 ```powershell
-cd c:\dev\cursor-edu\sk-cursor3-wms\backend
+cd c:\dev\cursor-edu\sk-cursor-wms\backend
 
 # 의존성·컴파일 (테스트 제외)
 .\gradlew.bat build -x test
@@ -151,7 +151,7 @@ Windows에서는 **Git Bash**에서 실행하는 것을 권장합니다. PowerSh
 
 | 파일 | 역할 |
 |------|------|
-| `backend/settings.gradle` | 루트 프로젝트 이름 (`sk-cursor3-wms-backend`) |
+| `backend/settings.gradle` | 루트 프로젝트 이름 (`sk-cursor-wms-backend`) |
 | `backend/build.gradle` | 플러그인, Java 21, Spring Boot·MyBatis·PostgreSQL·Springdoc·Security 의존성 |
 | `backend/gradle/wrapper/gradle-wrapper.properties` | Wrapper가 내려받을 Gradle 버전 URL |
 | `backend/gradlew` / `gradlew.bat` | Wrapper 실행 스크립트 |

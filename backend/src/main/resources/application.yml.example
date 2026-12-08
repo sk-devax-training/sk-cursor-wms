@@ -1,6 +1,6 @@
 spring:
   application:
-    name: sk-cursor3-wms-backend
+    name: sk-cursor-wms-backend
   datasource:
     url: ${SPRING_DATASOURCE_URL}
     username: ${SPRING_DATASOURCE_USERNAME}
